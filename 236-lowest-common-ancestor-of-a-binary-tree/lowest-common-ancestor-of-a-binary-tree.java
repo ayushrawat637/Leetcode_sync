@@ -9,16 +9,9 @@
  */
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        if((root.val == p.val) || (root.val == q.val))  return root;
-        boolean pLiesInLeft = exists(root.left, p);
-        boolean qLiesInLeft = exists(root.left, q);
-        if(pLiesInLeft && qLiesInLeft)  return(lowestCommonAncestor(root.left,p,q));
-        else if(!pLiesInLeft && !qLiesInLeft)   return(lowestCommonAncestor(root.right,p,q));
-        else return root;
-    }
-    boolean exists(TreeNode root, TreeNode n){
-        if(root==null)  return false;
-        if(root.val==n.val) return true;
-        return exists(root.left, n) || exists(root.right,n);
+        if((root==null) || (root.val == p.val) || (root.val == q.val))  return root;
+        TreeNode l = lowestCommonAncestor(root.left,p,q);
+        TreeNode r = lowestCommonAncestor(root.right,p,q);
+        return l==null? r: r==null? l:root;
     }
 }
